@@ -481,4 +481,12 @@ function sz(){document.documentElement.style.setProperty("--hdh",hd.offsetHeight
 function f(){var h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.max(0,Math.min(1,scrollY/h)):0,x=Math.round(p*(d.clientWidth-12));m.style.transform="translateX("+x+"px)";b.style.width=(p>0?x+6:0)+"px"}
 addEventListener("scroll",f,{passive:true});
 addEventListener("resize",sz);if(window.ResizeObserver)new ResizeObserver(sz).observe(hd);sz()})()</script>
+<script>(function(){var h=document.querySelector('.spkh');if(!h)return;var S=[.17,.2,.24,.3];
+function place(e){var z=Math.random(),x,y;
+if(z<.4){x=24+Math.random()*80;y=-34+Math.random()*18}
+else if(z<.75){x=-4+Math.random()*104;y=92+Math.random()*16}
+else{x=100+Math.random()*8;y=-10+Math.random()*90}
+var w=S[Math.floor(Math.random()*S.length)];
+e.style.left=x+'%';e.style.top=y+'%';e.style.right='auto';e.style.bottom='auto';e.style.width=e.style.height=w+'em'}
+h.querySelectorAll('.spk').forEach(function(e){place(e);e.addEventListener('animationiteration',function(){place(e)})})})()</script>
 </body></html>
