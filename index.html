@@ -433,7 +433,7 @@ function build(m,mode){var c=m.clone();c.envMapIntensity=0;c.toneMapped=false;c.
 if(mode==='wire'){c.emissive.setRGB(.2,.22,.25);c.emissiveMap=null;c.polygonOffset=true;c.polygonOffsetFactor=1;c.polygonOffsetUnits=1;return c}
 if(mode==='wl'){c.wireframe=true;c.emissive.setRGB(.14,.58,.3);c.emissiveMap=null;return c}
 var tex=mode==='base'?m.map:mode==='normal'?m.normalMap:m.roughnessMap||m.metalnessMap;
-if(!tex){if(mode==='base'&&(m.transparent||m.opacity<1)){c.emissive.copy(m.color);c.emissiveMap=null;c.transparent=true;c.opacity=m.opacity;c.depthWrite=false;c.customProgramCacheKey=function(){return 'v3gb'};c.needsUpdate=true;return c}return null}c.emissive.setRGB(1,1,1);c.emissiveMap=tex;c.emissiveIntensity=1;
+if(!tex){if(m.transparent||m.opacity<1){if(mode==='base')c.emissive.copy(m.color);else if(mode==='normal')c.emissive.setRGB(.5,.5,1);else if(mode==='rough')c.emissive.setScalar(m.roughness);else c.emissive.setScalar(m.metalness);c.emissiveMap=null;c.transparent=true;c.opacity=m.opacity;c.depthWrite=false;c.customProgramCacheKey=function(){return 'v3gf'+mode};c.needsUpdate=true;return c}return null}c.emissive.setRGB(1,1,1);c.emissiveMap=tex;c.emissiveIntensity=1;
 var ch=mode==='rough'?'g':mode==='metal'?'b':mode==='normal'?'rgb':null;
 if(ch){c.onBeforeCompile=function(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance = pow(vec3(totalEmissiveRadiance.'+(ch==='rgb'?'rgb':ch)+(ch==='rgb'?'':ch==='g'?'gg':'bb')+'),vec3(2.2));')}}
 c.customProgramCacheKey=function(){return 'v3'+mode};c.needsUpdate=true;return c}
