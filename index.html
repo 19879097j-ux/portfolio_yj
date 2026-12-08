@@ -429,7 +429,7 @@ setTimeout(function(){if(!(window.customElements&&customElements.get('model-view
 (function(){var mv=$('#mv'),bar=$('#m3'),sc=null,ms=[],cur='beauty';
 function sym(n){var a=Object.getOwnPropertySymbols(mv);for(var i=0;i<a.length;i++)if(a[i].description===n)return a[i];return null}
 function meshes(){var r=[];sc.traverse(function(o){if(o.isMesh&&o.material&&!o.material.length)r.push(o)});return r}
-function build(m,mode){var c=m.clone();c.envMapIntensity=0;c.toneMapped=false;c.color.setRGB(0,0,0);c.metalness=0;c.roughness=1;c.normalMap=null;c.map=null;c.metalnessMap=null;c.roughnessMap=null;c.aoMap=null;c.opacity=1;c.transparent=false;c.alphaTest=0;c.side=m.side;
+function build(m,mode){var c=m.clone();c.envMapIntensity=0;c.toneMapped=false;c.color.setRGB(0,0,0);c.metalness=0;c.roughness=1;c.normalMap=null;c.map=null;c.metalnessMap=null;c.roughnessMap=null;c.aoMap=null;c.opacity=1;c.transparent=false;c.depthWrite=true;c.depthTest=true;c.blending=1;c.alphaTest=0;c.side=m.side;if('transmission' in c)c.transmission=0;
 if(mode==='wire'){c.emissive.setRGB(.2,.22,.25);c.emissiveMap=null;c.polygonOffset=true;c.polygonOffsetFactor=1;c.polygonOffsetUnits=1;return c}
 if(mode==='wl'){c.wireframe=true;c.emissive.setRGB(.14,.58,.3);c.emissiveMap=null;return c}
 var tex=mode==='base'?m.map:mode==='normal'?m.normalMap:m.roughnessMap||m.metalnessMap;
