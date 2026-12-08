@@ -319,7 +319,7 @@ html{scroll-padding-top:calc(var(--hdh,70px) + 12px)}
 </div>
 <div class="wrap">
 <section id="td"><div class="sh"><span class="no">03</span><h2>3D Works</h2></div>
-<div class="w3" id="p3b"><div class="v3"><model-viewer id="mv" src="robots.glb" alt="3D models" camera-controls camera-orbit="0deg 78deg 60%" touch-action="pan-y" reveal="interaction" loading="lazy" environment-image="neutral" shadow-intensity="0" interaction-prompt="none"><div slot="poster" class="pst"><img src="poster3d.jpg" alt=""><button type="button" class="ld" id="ld"></button></div></model-viewer><div id="st3" class="st3"></div></div>
+<div class="w3" id="p3b"><div class="v3"><model-viewer id="mv" src="robots.glb?v=2" alt="3D models" camera-controls camera-orbit="0deg 78deg 60%" touch-action="pan-y" reveal="interaction" loading="lazy" environment-image="neutral" shadow-intensity="0" interaction-prompt="none"><div slot="poster" class="pst"><img src="poster3d.jpg" alt=""><button type="button" class="ld" id="ld"></button></div></model-viewer><div id="st3" class="st3"></div></div>
 <div class="tabs mdb off" id="f3" role="tablist"><button class="tab" role="tab" aria-selected="true" data-f="all" id="f3_all"></button><button class="tab" role="tab" aria-selected="false" data-f="atom" id="f3_atom"></button><button class="tab" role="tab" aria-selected="false" data-f="wall" id="f3_wall">WALL-E</button><button class="tab" role="tab" aria-selected="false" data-f="r2" id="f3_r2">R2-D2</button></div>
 <div class="tabs mdb off" id="m3" role="tablist"><button class="tab" role="tab" aria-selected="true" data-m="beauty" id="m3_beauty"></button><button class="tab" role="tab" aria-selected="false" data-m="wire" id="m3_wire"></button><button class="tab" role="tab" aria-selected="false" data-m="base" id="m3_base"></button><button class="tab" role="tab" aria-selected="false" data-m="normal" id="m3_normal"></button><button class="tab" role="tab" aria-selected="false" data-m="rough" id="m3_rough"></button><button class="tab" role="tab" aria-selected="false" data-m="metal" id="m3_metal"></button></div>
 <div class="cp3"><p class="wt" id="t3b"></p><p class="nt" id="n3b"></p><p class="nt pc" id="h3b"></p></div></div>
@@ -420,7 +420,7 @@ document.querySelectorAll('.c3').forEach(function(c){var dg=false;function at(e)
 c.addEventListener('pointerdown',function(e){dg=true;try{c.setPointerCapture(e.pointerId)}catch(x){}at(e)});c.addEventListener('pointermove',function(e){if(dg)at(e)});['pointerup','pointercancel'].forEach(function(v){c.addEventListener(v,function(){dg=false})});
 });
 
-(function(){var mv=$('#mv'),st=$('#st3'),old='robots.glb',tried=false;
+(function(){var mv=$('#mv'),st=$('#st3'),old='robots.glb?v=2',tried=false;
 mv.addEventListener('progress',function(e){var p=e.detail&&e.detail.totalProgress;st.textContent=(p!=null&&p<1)?'Loading… '+Math.round(p*100)+'%':''});
 mv.addEventListener('load',function(){st.textContent=''});
 mv.addEventListener('error',function(e){var d=e.detail||{};if(!tried){tried=true;st.textContent='Retrying…';mv.setAttribute('src',old);return}st.textContent='Load error: '+(d.type||'')+' '+(d.sourceError&&d.sourceError.message||'')});
@@ -452,7 +452,7 @@ for(i=0;i<c;i++){k=Math.round(p.getX(i)*1e4)+'_'+Math.round(p.getY(i)*1e4)+'_'+M
 var o=new Float32Array(c*3);for(i=0;i<c;i++){k=Math.round(p.getX(i)*1e4)+'_'+Math.round(p.getY(i)*1e4)+'_'+Math.round(p.getZ(i)*1e4);var L=M[k],ax=n.getX(i),ay=n.getY(i),az=n.getZ(i),sx=0,sy=0,sz=0;
 for(j=0;j<L.length;j++){var bx=n.getX(L[j]),by=n.getY(L[j]),bz=n.getZ(L[j]);if(ax*bx+ay*by+az*bz>0.7){sx+=bx;sy+=by;sz+=bz}}var l=Math.hypot(sx,sy,sz)||1;o[i*3]=sx/l;o[i*3+1]=sy/l;o[i*3+2]=sz/l}
 for(i=0;i<c;i++)n.setXYZ(i,o[i*3],o[i*3+1],o[i*3+2]);n.needsUpdate=true}
-function init(){sc=null;ms=[];try{Object.getOwnPropertySymbols(mv).forEach(function(k){var v=mv[k];if(!ms.length&&v&&typeof v.traverse==='function'){sc=v;ms=meshes()}})}catch(e){}ms.forEach(function(o){if(o.name==='wall_E_eye6'&&!o.userData.lt){o.userData.lt=1;var q=(o.userData.orig||o.material).clone();q.color.setScalar(1.9);q.metalness=.15;o.material=q;o.userData.orig=q}var m=o.userData.orig||o.material;if(m&&/glass/i.test(m.name||'')&&!m.userData.dk){var wl=/wall/i.test(m.name);if(wl)m.color.setRGB(.9,.94,1);else m.color.setRGB(.06,.07,.08);m.opacity=wl?.12:.35;m.transparent=true;m.depthWrite=false;m.roughness=.08;m.metalness=0;m.userData.dk=1;m.needsUpdate=true}if(m&&/glass/i.test(m.name||''))smoothN(o.geometry)});render()}
+function init(){sc=null;ms=[];try{Object.getOwnPropertySymbols(mv).forEach(function(k){var v=mv[k];if(!ms.length&&v&&typeof v.traverse==='function'){sc=v;ms=meshes()}})}catch(e){}render()}
 mv.addEventListener('load',function(){init();try{apply('beauty')}catch(e){}});if(mv.loaded)init();
 bar.addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;if(!ms.length)init();if(!sc||!ms.length){var t=$('#st3');t.textContent='View modes unavailable in this viewer version';return}bar.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b)});var go=function(){try{apply(b.dataset.m)}catch(x){apply('beauty');bar.querySelectorAll('.tab').forEach(function(y){y.setAttribute('aria-selected',y.dataset.m==='beauty')})}};if(b.dataset.m==='wire'&&!Q){$('#st3').textContent='Loading…';loadQ().then(function(){$('#st3').textContent='';go()})}else go()})})();
 
