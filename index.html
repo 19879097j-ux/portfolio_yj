@@ -303,7 +303,7 @@ html{scroll-padding-top:calc(var(--hdh,70px) + 12px)}
 <div class="lang" id="lang"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="ko" aria-pressed="false">한국어</button><button type="button" data-l="ja" aria-pressed="true">日本語</button></div></div><div class="dots" aria-hidden="true"><i></i><b id="dpb"></b><span class="pm" id="pm"></span></div></header>
 <main id="top">
 <div class="wrap">
-<div class="hero"><p class="eyebrow" id="job">コンポジター</p><h1 class="spkh">JANG YEONJU<i class="spk k1" aria-hidden="true"></i><i class="spk k2" aria-hidden="true"></i><i class="spk k3" aria-hidden="true"></i><i class="spk k4" aria-hidden="true"></i><i class="spk k5 fx" aria-hidden="true"></i></h1><div class="dotrow" aria-hidden="true"></div></div>
+<div class="hero"><p class="eyebrow" id="job">コンポジター</p><h1 class="spkh">JANG YEONJU<i class="spk k1" aria-hidden="true"></i><i class="spk k2" aria-hidden="true"></i><i class="spk k3" aria-hidden="true"></i><i class="spk k4" aria-hidden="true"></i><i class="spk k5" aria-hidden="true"></i></h1><div class="dotrow" aria-hidden="true"></div></div>
 <section id="reel" style="padding-top:0;border:0"><div class="sh" style="display:none"><span class="no">01</span><h2>Showreel</h2></div>
 <div class="vid"><video id="rv" src="reel4.mp4" poster="poster4.jpg" controls playsinline preload="none"></video></div>
 <div class="cap" id="reelcap"></div></section>
@@ -486,8 +486,9 @@ addEventListener("resize",sz);if(window.ResizeObserver)new ResizeObserver(sz).ob
 function place(e){var z=Math.random(),x,y;
 if(z<.4){x=24+Math.random()*80;y=-34+Math.random()*18}
 else if(z<.75){x=-4+Math.random()*104;y=92+Math.random()*16}
-else{x=100+Math.random()*8;y=-10+Math.random()*90}
+else if(z<.88){x=100+Math.random()*8;y=-10+Math.random()*90}
+else{x=-9+Math.random()*5;y=0+Math.random()*70}
 var w=S[Math.floor(Math.random()*S.length)];
 e.style.left=x+'%';e.style.top=y+'%';e.style.right='auto';e.style.bottom='auto';e.style.width=e.style.height=w+'em'}
-h.querySelectorAll('.spk:not(.fx)').forEach(function(e){place(e);e.addEventListener('animationiteration',function(){place(e)})})})()</script>
+h.querySelectorAll('.spk').forEach(function(e){place(e);e.addEventListener('animationiteration',function(){place(e)})})})()</script>
 </body></html>
