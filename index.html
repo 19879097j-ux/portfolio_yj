@@ -346,7 +346,7 @@ html{scroll-padding-top:calc(var(--hdh,70px) + 12px)}
 <div class="wrap">
 <div class="hero"><p class="eyebrow" id="job">コンポジター</p><h1 class="spkh">JANG YEONJU<i class="spk k1" aria-hidden="true"></i><i class="spk k2" aria-hidden="true"></i><i class="spk k3" aria-hidden="true"></i><i class="spk k4" aria-hidden="true"></i><i class="spk k5" aria-hidden="true"></i></h1></div>
 <section id="reel" style="padding-top:0;border:0"><div class="sh" style="display:none"><span class="no">01</span><h2>Showreel</h2></div>
-<div class="vid"><video id="rv" src="reel8.mp4" poster="poster6.jpg" controls playsinline preload="metadata"></video></div>
+<div class="vid"><video id="rv" src="reel9.mp4" poster="poster6.jpg" controls playsinline preload="metadata"></video></div>
 <div class="cap" id="reelcap"></div></section>
 </div>
 <div class="wrap">
@@ -416,8 +416,8 @@ window.I18N={"ja": {"mq": "★☆ ようこそ！JANG YEONJU のホームペー�
 (function(){
 var $=function(s){return document.querySelector(s)},LANG='ja';function ss(k,v){try{sessionStorage.setItem('yj_'+k,v)}catch(e){}}function gs(k){try{return sessionStorage.getItem('yj_'+k)}catch(e){return null}}var sl=gs('l');if(sl==='en'||sl==='ko'||sl==='ja')LANG=sl;
 var SHOTS=[
-{id:'mp2',name:'Matte Painting 1',src:'mp2d.mp4?v=3',tiles:['plate','final'],fps:30,d:'mp2d',s:'mp2s',x:'q'},
-{id:'mp1',name:'Matte Painting 2',src:'mp1.mp4',tiles:['plate','final'],fps:24,d:'mpd',s:'mps',x:'p'},
+{id:'mp2',name:'Matte Painting 1',src:'mp2d.mp4?v=4',tiles:['plate','final'],fps:30,d:'mp2d',s:'mp2s',x:'q'},
+{id:'mp1',name:'Matte Painting 2',src:'mp1.mp4?v=2',vhs:1,tiles:['plate','final','vhs'],fps:24,d:'mpd',s:'mps',x:'p'},
 {id:'dn',name:'Day-to-Night',src:'dn2.mp4',tiles:['plate','final'],fps:24,d:'dnd',s:'dns',x:'d'},
 {id:'wr',name:'Wire Remove',src:'wr.mp4',tiles:['plate','final'],fps:29.97,d:'wd',s:'ws',x:'w'},
 {id:'rm',name:'Remove',src:'rm.mp4',tiles:['plate','final'],fps:50,d:'rmd',s:'rms',x:'m'},
@@ -491,7 +491,8 @@ mp1:[
 {ap:'Nuke',c:'nuke',img:'fl_mp1_04.jpg',ja:'人物を合成',ko:'인물 합성',en:'Composite the figure'},
 {ap:'Nuke',c:'nuke',img:'fl_mp1_05.jpg',ja:'人物の|カラー|グレーディング',ko:'인물 컬러 그레이딩',en:'Grade the figure'},
 {ap:'Nuke',c:'nuke',img:'fl_mp1_06.jpg',ja:'影を合成',ko:'그림자 합성',en:'Composite shadows'},
-{ap:'Nuke',c:'nuke',img:'fl_mp1_07.jpg',ja:'霧と|クモの巣を|合成',ko:'안개·거미줄 합성',en:'Fog & cobwebs'}],
+{ap:'Nuke',c:'nuke',img:'fl_mp1_07.jpg',ja:'霧と|クモの巣を|合成',ko:'안개·거미줄 합성',en:'Fog & cobwebs'},
+{ap:'Nuke',c:'nuke',img:'fl_mp1_08.jpg',ja:'VHS風|エフェクト',ko:'VHS 효과',en:'VHS look'}],
 mp2:[
 {ap:'Stock',c:'',img:'fl_mp2_01.jpg',ja:'実写プレート',ko:'실사 플레이트',en:'Live-action plate'},
 {ap:'Nuke → Maya',c:'maya',img:'fl_mp2_02.jpg',ja:'カメラ|トラッキング・|モデル配置',ko:'카메라 트래킹·모델 배치',en:'Camera track & model layout'},
@@ -513,16 +514,17 @@ V.muted=true;V.loop=true;V.playsInline=true;V.preload='auto';V.setAttribute('ari
 var tabs=$('#tabs');SHOTS.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.textContent=s.name;b.onclick=function(){select(i)};tabs.appendChild(b)});
 function tile(n){var s=SHOTS[cur],i=s.tiles.indexOf(n),cols=s.tiles.length>2?2:1;return[(i%cols)*TW,Math.floor(i/cols)*TH]}
 function part(n,sx,sw){if(ready&&V.videoWidth){var t=tile(n);cx.drawImage(V,t[0]+sx,t[1],sw,TH,sx,0,sw,TH)}else{var im=IM[n];if(im&&im.complete&&im.naturalWidth){var k=im.naturalWidth/TW;cx.drawImage(im,sx*k,0,sw*k,im.naturalHeight,sx,0,sw,TH)}}}
-function draw(){if(view==='sp')part('spline',0,TW);else if(view==='cmp'){part('final',0,TW);var w=Math.round(TW*p1);if(w>0)part('plate',0,w)}}
+function draw(){if(view==='sp')part('spline',0,TW);else if(view==='cmp'){part(window.VHS?'vhs':'final',0,TW);var w=Math.round(TW*p1);if(w>0)part('plate',0,w)}}
 function select(i){cur=i;ss('t',i);var s=SHOTS[i];view='cmp';ready=false;paused=false;IM={};
 s.tiles.forEach(function(n){var im=new Image();im.src=s.id+'_'+n+'.jpg';IM[n]=im});
 tabs.querySelectorAll('.tab').forEach(function(b,k){b.setAttribute('aria-selected',k===i)});
 var vw=$('#views');vw.innerHTML='';var opts=[['cmp','PLATE / FINAL']];if(s.tiles.indexOf('spline')>=0)opts.push(['sp','SPLINE']);if(s.wire)opts.push(['wf','WIREFRAME']);
 if(opts.length>1){vw.innerHTML='<span>VIEW</span>';opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='vb';b.dataset.v=o[0];b.textContent=o[1];b.onclick=function(){setView(o[0])};vw.appendChild(b)})}
+var lr=document.querySelector('.lab.r');if(lr)lr.textContent='FINAL';window.VHS=false;if(s.vhs){if(vw.innerHTML===''){vw.innerHTML='<span>VIEW</span>'}var vb=document.createElement('button');vb.type='button';vb.className='vb';vb.id='vhsb';vb.textContent='VHS';vb.setAttribute('aria-pressed','false');vb.onclick=function(){window.VHS=!window.VHS;vb.setAttribute('aria-pressed',window.VHS);if(lr)lr.textContent=window.VHS?'FINAL · VHS':'FINAL';draw()};vw.appendChild(vb)}
 setView('cmp');if(s.wire)$('#wf').src=s.wire;
 V.src=s.src;V.load();$('#tm').textContent='0.0 / 0.0';renderDesc();upd()}
 function setView(v){view=v;cv.classList.toggle('sp-on',v==='sp');cv.classList.toggle('wf-on',v==='wf');
-document.querySelectorAll('#views .vb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});upd()}
+document.querySelectorAll('#views .vb:not(#vhsb)').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});upd()}
 V.addEventListener('loadeddata',function(){ready=true;upd()});
 function upd(){var run=vis&&!paused&&view!=='wf'&&ready;if(run){var p=V.play();if(p&&p.catch)p.catch(function(){})}else V.pause();$('#pp').innerHTML=paused?PL:PA}
 $('#pp').onclick=function(){paused=!paused;upd()};
